@@ -14,9 +14,6 @@ import co.elastic.clients.json.JsonData;
 import com.iot.migrate.entity.DocumentWrapper;
 import com.iot.migrate.util.RedisClientUtil;
 
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONObject;
-
 import lombok.extern.slf4j.Slf4j;
 import lombok.var;
 
@@ -147,9 +144,10 @@ public class IndexMigrateService {
                 if (!processedDocIds.add(docId)) {
                     continue;
                 }
-                // 将文档原始JSON转为Map
-                Map sourceMap = hit.source().to(Map.class);
-                documents.add(new DocumentWrapper(docId, sourceMap));
+                // 获取 hit.source() 原始 JsonData，直接透传到写入端，
+                // 不在中间做 Map 转换，避免 null 字段丢失
+                JsonData sourceData = hit.source();
+                documents.add(new DocumentWrapper(docId, sourceData));
 
             }
             // 缓存未命中 → 调用 ensureIndexExists 真实查询ES，不存在则创建
@@ -199,11 +197,11 @@ public class IndexMigrateService {
             log.debug("目标索引 [{}] 已存在，跳过创建", indexName);
             return false;
         }
-// 1. 从旧 ES 读取 mapping
+
+        // 1. 从旧 ES 读取 mapping
         TypeMapping mapping = null;
         try {
             GetMappingResponse mappingResp = oldClient.indices().getMapping(g -> g.index(indexName));
-            // 获取索引的mapping（ES Java API Client 8.x）
             var indexMapping = mappingResp.result().get(indexName);
             if (indexMapping != null && indexMapping.mappings() != null) {
                 mapping = indexMapping.mappings();
@@ -214,16 +212,45 @@ public class IndexMigrateService {
         } catch (Exception e) {
             log.warn("从旧ES索引 [{}] 获取mapping失败，将使用空mapping: {}", indexName, e.getMessage());
         }
-        // 从旧 ES 读取别名列表，转换为 CreateIndex 所需的 Map<String, Alias>
+
+        // 2. 从旧 ES 读取 shard 配置，避免新集群 shard 数超限
+        String numberOfShards = "1";
+        String numberOfReplicas = "0";
+        try {
+            var settingsResp = oldClient.indices().getSettings(g -> g.index(indexName));
+            var idxSettings = settingsResp.result().get(indexName);
+            if (idxSettings != null) {
+                // 通过 IndexSettings._toJsonString() 获取原始 JSON，再解析出 shard 配置
+                // ES Java Client 8.x 中 IndexSettings.index() 返回自身，非 Map
+                String settingsJson = idxSettings.toString();
+                // 解析 number_of_shards
+                int shardsIdx = settingsJson.indexOf("\"number_of_shards\":\"");
+                if (shardsIdx >= 0) {
+                    int valStart = shardsIdx + "\"number_of_shards\":\"".length();
+                    int valEnd = settingsJson.indexOf("\"", valStart);
+                    numberOfShards = settingsJson.substring(valStart, valEnd);
+                }
+                // 解析 number_of_replicas
+                int replicasIdx = settingsJson.indexOf("\"number_of_replicas\":\"");
+                if (replicasIdx >= 0) {
+                    int valStart = replicasIdx + "\"number_of_replicas\":\"".length();
+                    int valEnd = settingsJson.indexOf("\"", valStart);
+                    numberOfReplicas = settingsJson.substring(valStart, valEnd);
+                }
+            }
+            log.info("旧ES索引 [{}] shard配置: shards={}, replicas={}", indexName, numberOfShards, numberOfReplicas);
+        } catch (Exception e) {
+            log.warn("从旧ES索引 [{}] 获取settings失败，使用默认值: shards=1, replicas=0", indexName);
+        }
+
+        // 3. 从旧 ES 读取别名列表
         Map<String, co.elastic.clients.elasticsearch.indices.Alias> aliases = new java.util.LinkedHashMap<>();
         try {
             co.elastic.clients.elasticsearch.indices.GetAliasResponse aliasResp =
                     oldClient.indices().getAlias(a -> a.index(indexName));
-            // GetAliasResponse.result() 返回 Map<String, IndexAliases>，key 为索引名
             co.elastic.clients.elasticsearch.indices.get_alias.IndexAliases indexAliasesResp =
                     aliasResp.result().get(indexName);
             if (indexAliasesResp != null && indexAliasesResp.aliases() != null) {
-                // aliases() 返回 Map<String, AliasDefinition>，转为 Map<String, Alias>
                 indexAliasesResp.aliases().forEach((aliasName, def) -> {
                     co.elastic.clients.elasticsearch.indices.Alias alias =
                             co.elastic.clients.elasticsearch.indices.Alias.of(a -> {
@@ -242,11 +269,15 @@ public class IndexMigrateService {
 
         final TypeMapping finalMapping = mapping;
         final Map<String, co.elastic.clients.elasticsearch.indices.Alias> finalAliases = aliases;
+        final String finalShards = numberOfShards;
+        final String finalReplicas = numberOfReplicas;
         client.indices().create(c -> {
             c.index(indexName)
-             .settings(s -> s.refreshInterval(ri -> ri.time("30s")));
+             .settings(s -> s
+                     .numberOfShards(finalShards)
+                     .numberOfReplicas(finalReplicas)
+                     .refreshInterval(ri -> ri.time("30s")));
 
-            // 应用旧索引的 mapping 定义，保证字段类型完全一致
             if (finalMapping != null) {
                 c.mappings(finalMapping);
             }
@@ -257,21 +288,21 @@ public class IndexMigrateService {
             return c;
         });
 
-        if (mapping != null) {
-            log.info("已创建目标索引 [{}]，已复制mapping，refreshInterval=30s，别名: {}", indexName, aliases.keySet());
-        } else {
-            log.info("已创建目标索引 [{}]，无mapping（动态mapping兜底），refreshInterval=30s，别名: {}", indexName, aliases.keySet());
-        }
+        log.info("已创建目标索引 [{}]，shards={}, replicas={}, refreshInterval=30s, 别名: {}",
+                indexName, finalShards, finalReplicas, aliases.keySet());
         return true;
     }
     private int bulkInsert(ElasticsearchClient client, String indexName, List<DocumentWrapper> documents) throws IOException {
         BulkRequest.Builder bulkBuilder = new BulkRequest.Builder();
         for (DocumentWrapper wrapper : documents) {
+            // 优先使用 rawSource（原始 JsonData，直接从 ES 返回，完整保留 null 字段），
+            // 避免经过 Map 序列化/反序列化导致 null 字段丢失
+            Object docData = wrapper.rawSource != null ? wrapper.rawSource : wrapper.source;
             bulkBuilder.operations(op -> op
                     .index(idx -> idx
                             .index(indexName)
                             .id(wrapper.docId)
-                            .document(wrapper.source)
+                            .document(docData)
                     )
             );
         }
@@ -301,5 +332,40 @@ public class IndexMigrateService {
         }
 
         return documents.size();
+    }
+
+    /**
+     * 对新 ES 中指定索引的所有文档添加 floor、point_name_code 字段（值为 null），
+     * 使用 _update_by_query + script 实现，无需逐条读取文档。
+     * 字段已存在则跳过，不存在则设为 null。
+     */
+    public long addFloorField(ElasticsearchClient client, String indexName) throws IOException {
+        if (!client.indices().exists(e -> e.index(indexName)).value()) {
+            log.info("索引 [{}] 不存在，跳过添加 field 字段", indexName);
+            return 0;
+        }
+
+        try {
+            co.elastic.clients.elasticsearch.core.UpdateByQueryResponse response = client.updateByQuery(
+                    ubq -> ubq
+                            .index(indexName)
+                            .script(s -> s
+                                    .inline(i -> i
+                                            .lang("painless")
+                                            .source("if (!ctx._source.containsKey('floor')) { ctx._source.floor = null; } "
+                                                  + "if (!ctx._source.containsKey('point_name_code')) { ctx._source.point_name_code = null; }")
+                                    )
+                            )
+                            .refresh(true)
+            );
+
+            long updated = response.updated();
+            log.info("索引 [{}] 添加 field 字段完成，更新文档数：{}，耗时：{}ms",
+                    indexName, updated, response.took());
+            return updated;
+        } catch (Exception e) {
+            log.error("索引 [{}] 添加 field 字段失败", indexName, e);
+            throw new IOException("添加 field 字段失败: " + indexName, e);
+        }
     }
 }

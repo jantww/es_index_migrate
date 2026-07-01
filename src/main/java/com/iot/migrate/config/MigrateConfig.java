@@ -2,10 +2,10 @@ package com.iot.migrate.config;
 
 import java.io.InputStream;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
+import com.iot.migrate.FileType;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
@@ -59,12 +59,25 @@ public class MigrateConfig {
     }
 
     /**
-     * 加载配置：yml + excel
+     * 加载配置：yml + 默认 Excel（es索引迁移.xlsx，筛选"迁移"的索引）
      */
     public static MigrateConfig load() {
         MigrateConfig config = new MigrateConfig();
         config.loadFromYml();
-        config.loadIndicesFromExcel();
+        config.loadIndicesFromExcel(FileType.MIGRATE, true);
+        return config;
+    }
+
+    /**
+     * 按指定文件类型加载配置：yml + 指定 Excel
+     *
+     * @param fileType      文件类型
+     * @param filterMigrate 是否只筛选"迁移"的索引（楼层 Excel 不需要筛选）
+     */
+    public static MigrateConfig load(FileType fileType, boolean filterMigrate) {
+        MigrateConfig config = new MigrateConfig();
+        config.loadFromYml();
+        config.loadIndicesFromExcel(fileType, filterMigrate);
         return config;
     }
 
@@ -117,14 +130,15 @@ public class MigrateConfig {
     /**
      * 从 Excel 读取索引列表
      * - 第一列（A列）：索引名
-     * - 第四列（D列）：处理方式
-     * - 仅收集处理方式为"迁移"的索引名
+     * - filterMigrate=true 时：第四列（D列）为处理方式，仅收集"迁移"的索引
+     * - filterMigrate=false 时：不筛选处理方式，收集所有非空索引名
      */
-    private void loadIndicesFromExcel() {
+    private void loadIndicesFromExcel(FileType fileType, boolean filterMigrate) {
         List<String> indices = new ArrayList<>();
-        try (InputStream is = MigrateConfig.class.getClassLoader().getResourceAsStream(excelFile)) {
+        String fileName = fileType.getFileName();
+        try (InputStream is = MigrateConfig.class.getClassLoader().getResourceAsStream(fileName)) {
             if (is == null) {
-                throw new RuntimeException("classpath 下找不到 " + excelFile);
+                throw new RuntimeException("classpath 下找不到 " + fileName);
             }
             Workbook workbook = WorkbookFactory.create(is);
             Sheet sheet = workbook.getSheetAt(0);
@@ -138,7 +152,13 @@ public class MigrateConfig {
                 String indexName = getCellStringValue(row.getCell(0));
                 if (indexName == null || indexName.trim().isEmpty()) continue;
 
-                // 第四列：处理方式
+                // 如果不需要筛选处理方式，直接加入
+                if (!filterMigrate) {
+                    indices.add(indexName.trim());
+                    continue;
+                }
+
+                // 第四列：处理方式（仅"迁移"才加入）
                 String handleType = getCellStringValue(row.getCell(3));
                 if (!"迁移".equals(handleType)) {
                     skipCount++;
@@ -150,11 +170,11 @@ public class MigrateConfig {
             workbook.close();
 
             this.migrateIndices = indices;
-            log.info("从 Excel [{}] 读取到 {} 个需迁移的索引（跳过 {} 个非迁移项）",
-                    excelFile, indices.size(), skipCount);
+            log.info("从 Excel [{}] 读取到 {} 个索引（跳过 {} 个非迁移项）",
+                    fileName, indices.size(), skipCount);
 
         } catch (Exception e) {
-            throw new RuntimeException("读取 Excel [" + excelFile + "] 失败", e);
+            throw new RuntimeException("读取 Excel [" + fileName + "] 失败", e);
         }
     }
 
