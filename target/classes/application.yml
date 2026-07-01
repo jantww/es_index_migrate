@@ -1,0 +1,60 @@
+# =============================================
+# ES 索引迁移工具配置
+# =============================================
+
+## 旧ES集群地址（数据来源）
+es:
+  old-es:
+    hosts: 10.32.33.66:9200
+    scheme: http
+    username: elastic
+    password: F+sePce5zVs5
+    connect-timeout: 5000
+    socket-timeout: 60000
+
+  # 新ES集群地址（数据目标）
+  new-es:
+    hosts: 10.32.17.68:9200
+    scheme: http
+    username: elastic
+    password: Em4akRg3x8DP3XQ183K
+    connect-timeout: 5000
+    socket-timeout: 60000
+
+# 迁移配置
+migrate:
+  # 索引列表从 es索引迁移.xlsx 中读取（处理方式为"迁移"的索引）
+  
+  # 每批次拉取的文档数量（scroll size）
+  batch-size: 5000
+  
+  # scroll 上下文存活时间
+  scroll-keep-alive: 5m
+  
+  # 迁移完成后是否在新ES刷新索引（使文档立即可搜索）
+  refresh-after-migrate: true
+  
+  # 冲突处理策略：
+  #   smart    - _id不存在则写入，存在且内容相同则跳过，存在且内容不同则覆盖+告警
+  #   skip     - _id存在就跳过（静默）
+  #   overwrite- 不检测，全部覆盖
+  #   abort    - 发现冲突中止迁移
+  conflict-strategy: smart
+
+# 日志级别
+logging:
+  level:
+    root: info
+    com.iot.migrate: info
+
+# Redis 配置（用于缓存已迁移的 docId）
+redis:
+  host: 179.783.898.108
+  port: 6379
+  password:
+  database: 0
+  timeout: 5000
+  # docId 缓存的 key 前缀
+  key-prefix: "migrate:docId:"
+  # 缓存过期时间（秒），默认 1 天
+  expire-seconds: 86400

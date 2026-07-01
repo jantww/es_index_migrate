@@ -1,0 +1,165 @@
+[INFO] Scanning for projects...
+Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-release-plugin/2.5.3/maven-release-plugin-2.5.3.pom
+Progress (1): 4.1 kBProgress (1): 8.2 kBProgress (1): 11 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-release-plugin/2.5.3/maven-release-plugin-2.5.3.pom (11 kB at 6.5 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/release/maven-release/2.5.3/maven-release-2.5.3.pom
+Progress (1): 4.1 kBProgress (1): 5.0 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/release/maven-release/2.5.3/maven-release-2.5.3.pom (5.0 kB at 13 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-release-plugin/2.5.3/maven-release-plugin-2.5.3.jar
+Progress (1): 2.3/53 kBProgress (1): 5.0/53 kBProgress (1): 7.7/53 kBProgress (1): 10/53 kB Progress (1): 13/53 kBProgress (1): 16/53 kBProgress (1): 19/53 kBProgress (1): 21/53 kBProgress (1): 24/53 kBProgress (1): 27/53 kBProgress (1): 30/53 kBProgress (1): 32/53 kBProgress (1): 35/53 kBProgress (1): 38/53 kBProgress (1): 41/53 kBProgress (1): 43/53 kBProgress (1): 47/53 kBProgress (1): 52/53 kBProgress (1): 53 kB                      Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-release-plugin/2.5.3/maven-release-plugin-2.5.3.jar (53 kB at 131 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/mojo/maven-metadata.xml
+Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-metadata.xml
+Progress (1): 4.1 kBProgress (1): 8.2 kBProgress (1): 10 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-metadata.xml (10 kB at 28 kB/s)
+Progress (1): 4.1 kBProgress (1): 8.2 kBProgress (1): 12 kB Progress (1): 16 kBProgress (1): 20 kBProgress (1): 21 kB                   Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/mojo/maven-metadata.xml (21 kB at 13 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/mojo/exec-maven-plugin/maven-metadata.xml
+Progress (1): 1.1 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/mojo/exec-maven-plugin/maven-metadata.xml (1.1 kB at 3.0 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/mojo/exec-maven-plugin/3.6.3/exec-maven-plugin-3.6.3.pom
+Progress (1): 4.1 kBProgress (1): 8.2 kBProgress (1): 12 kB Progress (1): 16 kBProgress (1): 16 kB                   Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/mojo/exec-maven-plugin/3.6.3/exec-maven-plugin-3.6.3.pom (16 kB at 40 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/mojo/mojo-parent/94/mojo-parent-94.pom
+Progress (1): 4.1 kBProgress (1): 8.2 kBProgress (1): 12 kB Progress (1): 16 kBProgress (1): 20 kBProgress (1): 25 kBProgress (1): 29 kBProgress (1): 33 kBProgress (1): 37 kBProgress (1): 38 kB                   Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/mojo/mojo-parent/94/mojo-parent-94.pom (38 kB at 90 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.14.0/junit-bom-5.14.0.pom
+Progress (1): 4.1 kBProgress (1): 5.7 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.14.0/junit-bom-5.14.0.pom (5.7 kB at 15 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/mojo/exec-maven-plugin/3.6.3/exec-maven-plugin-3.6.3.jar
+Progress (1): 2.3/95 kBProgress (1): 5.0/95 kBProgress (1): 7.7/95 kBProgress (1): 10/95 kB Progress (1): 13/95 kBProgress (1): 16/95 kBProgress (1): 19/95 kBProgress (1): 22/95 kBProgress (1): 26/95 kBProgress (1): 30/95 kBProgress (1): 33/95 kBProgress (1): 37/95 kBProgress (1): 41/95 kBProgress (1): 45/95 kBProgress (1): 49/95 kBProgress (1): 53/95 kBProgress (1): 57/95 kBProgress (1): 61/95 kBProgress (1): 66/95 kBProgress (1): 70/95 kBProgress (1): 74/95 kBProgress (1): 78/95 kBProgress (1): 82/95 kBProgress (1): 86/95 kBProgress (1): 90/95 kBProgress (1): 94/95 kBProgress (1): 95 kB                      Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/mojo/exec-maven-plugin/3.6.3/exec-maven-plugin-3.6.3.jar (95 kB at 170 kB/s)
+[INFO] 
+[INFO] ---------------------< com.iot:iot-index-migrate >----------------------
+[INFO] Building iot-index-migrate 1.0.0-SNAPSHOT
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- exec-maven-plugin:3.6.3:java (default-cli) @ iot-index-migrate ---
+Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver-util/1.9.24/maven-resolver-util-1.9.24.pom
+Progress (1): 2.2 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver-util/1.9.24/maven-resolver-util-1.9.24.pom (2.2 kB at 5.4 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver/1.9.24/maven-resolver-1.9.24.pom
+Progress (1): 4.1 kBProgress (1): 8.2 kBProgress (1): 12 kB Progress (1): 16 kBProgress (1): 20 kBProgress (1): 25 kB                   Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver/1.9.24/maven-resolver-1.9.24.pom (25 kB at 60 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver-api/1.9.24/maven-resolver-api-1.9.24.pom
+Progress (1): 2.2 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver-api/1.9.24/maven-resolver-api-1.9.24.pom (2.2 kB at 5.8 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-exec/1.6.0/commons-exec-1.6.0.pom
+Progress (1): 4.1 kBProgress (1): 8.2 kBProgress (1): 11 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-exec/1.6.0/commons-exec-1.6.0.pom (11 kB at 27 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/93/commons-parent-93.pom
+Progress (1): 4.1 kBProgress (1): 8.2 kBProgress (1): 12 kB Progress (1): 16 kBProgress (1): 20 kBProgress (1): 25 kBProgress (1): 29 kBProgress (1): 33 kBProgress (1): 37 kBProgress (1): 41 kBProgress (1): 45 kBProgress (1): 49 kBProgress (1): 53 kBProgress (1): 57 kBProgress (1): 61 kBProgress (1): 66 kBProgress (1): 70 kBProgress (1): 74 kBProgress (1): 78 kBProgress (1): 79 kB                   Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/93/commons-parent-93.pom (79 kB at 187 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.9.1/asm-commons-9.9.1.pom
+Progress (1): 2.8 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.9.1/asm-commons-9.9.1.pom (2.8 kB at 7.2 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm-tree/9.9.1/asm-tree-9.9.1.pom
+Progress (1): 2.6 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm-tree/9.9.1/asm-tree-9.9.1.pom (2.6 kB at 6.3 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver-util/1.9.24/maven-resolver-util-1.9.24.jar
+Downloading from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm-tree/9.9.1/asm-tree-9.9.1.jar
+Downloading from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.9.1/asm-commons-9.9.1.jar
+Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver-api/1.9.24/maven-resolver-api-1.9.24.jar
+Downloading from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-exec/1.6.0/commons-exec-1.6.0.jar
+Progress (1): 3.8/196 kBProgress (1): 7.8/196 kBProgress (1): 11/196 kB Progress (1): 15/196 kBProgress (1): 20/196 kBProgress (2): 20/196 kB | 4.1/52 kBProgress (2): 20/196 kB | 7.7/52 kBProgress (2): 20/196 kB | 12/52 kB Progress (2): 20/196 kB | 16/52 kBProgress (2): 24/196 kB | 16/52 kBProgress (2): 28/196 kB | 16/52 kBProgress (2): 32/196 kB | 16/52 kBProgress (2): 36/196 kB | 16/52 kBProgress (2): 36/196 kB | 20/52 kBProgress (2): 36/196 kB | 24/52 kBProgress (2): 36/196 kB | 28/52 kBProgress (2): 36/196 kB | 32/52 kBProgress (2): 40/196 kB | 32/52 kBProgress (2): 44/196 kB | 32/52 kBProgress (2): 48/196 kB | 32/52 kBProgress (2): 52/196 kB | 32/52 kBProgress (2): 52/196 kB | 36/52 kBProgress (2): 52/196 kB | 40/52 kBProgress (2): 52/196 kB | 45/52 kBProgress (2): 52/196 kB | 49/52 kBProgress (2): 52/196 kB | 52 kB   Progress (2): 56/196 kB | 52 kBProgress (2): 61/196 kB | 52 kBProgress (2): 65/196 kB | 52 kBProgress (2): 69/196 kB | 52 kBProgress (2): 73/196 kB | 52 kBProgress (2): 77/196 kB | 52 kBProgress (2): 79/196 kB | 52 kBProgress (2): 83/196 kB | 52 kBProgress (2): 87/196 kB | 52 kBProgress (2): 91/196 kB | 52 kBProgress (2): 95/196 kB | 52 kBProgress (2): 100/196 kB | 52 kBProgress (2): 104/196 kB | 52 kBProgress (2): 108/196 kB | 52 kBProgress (2): 112/196 kB | 52 kBProgress (2): 116/196 kB | 52 kBProgress (2): 120/196 kB | 52 kBProgress (2): 124/196 kB | 52 kBProgress (2): 128/196 kB | 52 kBProgress (2): 130/196 kB | 52 kBProgress (2): 134/196 kB | 52 kBProgress (2): 138/196 kB | 52 kBProgress (2): 143/196 kB | 52 kBProgress (2): 147/196 kB | 52 kBProgress (2): 151/196 kB | 52 kBProgress (2): 155/196 kB | 52 kBProgress (2): 159/196 kB | 52 kBProgress (2): 163/196 kB | 52 kBProgress (2): 167/196 kB | 52 kBProgress (2): 171/196 kB | 52 kBProgress (2): 175/196 kB | 52 kBProgress (2): 179/196 kB | 52 kBProgress (2): 184/196 kB | 52 kBProgress (2): 188/196 kB | 52 kBProgress (2): 192/196 kB | 52 kBProgress (2): 196/196 kB | 52 kBProgress (2): 196 kB | 52 kB                                Downloaded from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm-tree/9.9.1/asm-tree-9.9.1.jar (52 kB at 108 kB/s)
+Progress (2): 196 kB | 2.3/75 kBProgress (2): 196 kB | 5.0/75 kBProgress (2): 196 kB | 7.7/75 kBProgress (2): 196 kB | 10/75 kB Progress (2): 196 kB | 13/75 kBProgress (2): 196 kB | 16/75 kBProgress (2): 196 kB | 19/75 kBProgress (2): 196 kB | 21/75 kBProgress (2): 196 kB | 24/75 kBProgress (2): 196 kB | 27/75 kBProgress (2): 196 kB | 30/75 kBProgress (2): 196 kB | 32/75 kBProgress (2): 196 kB | 35/75 kBProgress (2): 196 kB | 38/75 kBProgress (2): 196 kB | 41/75 kBProgress (2): 196 kB | 43/75 kBProgress (2): 196 kB | 46/75 kBProgress (2): 196 kB | 49/75 kBProgress (2): 196 kB | 52/75 kBProgress (2): 196 kB | 54/75 kBProgress (2): 196 kB | 58/75 kBProgress (2): 196 kB | 62/75 kBProgress (2): 196 kB | 67/75 kB                               Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver-util/1.9.24/maven-resolver-util-1.9.24.jar (196 kB at 307 kB/s)
+Progress (2): 67/75 kB | 2.3/157 kBProgress (2): 67/75 kB | 5.0/157 kBProgress (2): 67/75 kB | 7.7/157 kBProgress (2): 67/75 kB | 10/157 kB Progress (2): 67/75 kB | 13/157 kBProgress (2): 67/75 kB | 15/157 kBProgress (2): 71/75 kB | 15/157 kBProgress (2): 71/75 kB | 18/157 kBProgress (2): 75/75 kB | 18/157 kBProgress (2): 75 kB | 18/157 kB   Progress (2): 75 kB | 21/157 kBProgress (2): 75 kB | 24/157 kBProgress (2): 75 kB | 26/157 kBProgress (2): 75 kB | 29/157 kBProgress (2): 75 kB | 32/157 kBProgress (2): 75 kB | 35/157 kBProgress (2): 75 kB | 37/157 kBProgress (2): 75 kB | 40/157 kBProgress (2): 75 kB | 43/157 kBProgress (2): 75 kB | 46/157 kBProgress (2): 75 kB | 48/157 kBProgress (2): 75 kB | 51/157 kBProgress (2): 75 kB | 54/157 kBProgress (2): 75 kB | 58/157 kBProgress (2): 75 kB | 62/157 kBProgress (2): 75 kB | 66/157 kBProgress (2): 75 kB | 70/157 kBProgress (2): 75 kB | 74/157 kBProgress (2): 75 kB | 78/157 kBProgress (2): 75 kB | 81/157 kBProgress (2): 75 kB | 85/157 kBProgress (2): 75 kB | 89/157 kBProgress (2): 75 kB | 93/157 kBProgress (2): 75 kB | 97/157 kBProgress (2): 75 kB | 101/157 kBProgress (2): 75 kB | 105/157 kBProgress (2): 75 kB | 109/157 kBProgress (2): 75 kB | 113/157 kBProgress (2): 75 kB | 117/157 kBProgress (2): 75 kB | 121/157 kBProgress (2): 75 kB | 126/157 kB                                Downloaded from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.9.1/asm-commons-9.9.1.jar (75 kB at 82 kB/s)
+Progress (1): 130/157 kBProgress (1): 134/157 kBProgress (1): 138/157 kBProgress (1): 142/157 kBProgress (1): 146/157 kBProgress (1): 148/157 kBProgress (1): 152/157 kBProgress (1): 156/157 kBProgress (1): 157 kB                        Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver-api/1.9.24/maven-resolver-api-1.9.24.jar (157 kB at 138 kB/s)
+Progress (1): 2.3/69 kBProgress (1): 5.0/69 kBProgress (1): 7.7/69 kBProgress (1): 10/69 kB Progress (1): 13/69 kBProgress (1): 16/69 kBProgress (1): 19/69 kBProgress (1): 21/69 kBProgress (1): 24/69 kBProgress (1): 27/69 kBProgress (1): 29/69 kBProgress (1): 32/69 kBProgress (1): 35/69 kBProgress (1): 37/69 kBProgress (1): 40/69 kBProgress (1): 43/69 kBProgress (1): 46/69 kBProgress (1): 48/69 kBProgress (1): 51/69 kBProgress (1): 54/69 kBProgress (1): 58/69 kBProgress (1): 62/69 kBProgress (1): 66/69 kBProgress (1): 69 kB                      Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-exec/1.6.0/commons-exec-1.6.0.jar (69 kB at 45 kB/s)
+19:25:17.447 [com.iot.migrate.MigrateStarter.main()] INFO com.iot.migrate.MigrateStarter - ==============================================
+19:25:17.450 [com.iot.migrate.MigrateStarter.main()] INFO com.iot.migrate.MigrateStarter -     ES 索引数据迁移工具 v1.0.0
+19:25:17.450 [com.iot.migrate.MigrateStarter.main()] INFO com.iot.migrate.MigrateStarter - ==============================================
+19:25:17.504 [com.iot.migrate.MigrateStarter.main()] INFO com.iot.migrate.MigrateStarter - 待迁移索引列表: [your_index_1, your_index_2, your_index_3]
+19:25:17.506 [com.iot.migrate.MigrateStarter.main()] INFO com.iot.migrate.MigrateStarter - 旧ES地址: 192.168.1.100:9200
+19:25:17.506 [com.iot.migrate.MigrateStarter.main()] INFO com.iot.migrate.MigrateStarter - 新ES地址: 192.168.1.200:9200
+19:25:17.506 [com.iot.migrate.MigrateStarter.main()] INFO com.iot.migrate.MigrateStarter - 批量大小: 5000
+19:25:17.542 [com.iot.migrate.MigrateStarter.main()] INFO com.iot.migrate.util.EsClientUtil - 创建 ES Client => hosts=192.168.1.100:9200, scheme=http
+19:25:17.865 [com.iot.migrate.MigrateStarter.main()] INFO com.iot.migrate.util.EsClientUtil - 创建 ES Client => hosts=192.168.1.200:9200, scheme=http
+19:25:17.874 [com.iot.migrate.MigrateStarter.main()] INFO com.iot.migrate.service.IndexMigrateService - ========== 开始迁移索引: your_index_1 ==========
+19:25:22.984 [com.iot.migrate.MigrateStarter.main()] ERROR com.iot.migrate.MigrateStarter - 迁移索引 [your_index_1] 失败
+java.net.ConnectException: Timeout connecting to [/192.168.1.100:9200]
+	at org.elasticsearch.client.RestClient.extractAndWrapCause(RestClient.java:849)
+	at org.elasticsearch.client.RestClient.performRequest(RestClient.java:259)
+	at org.elasticsearch.client.RestClient.performRequest(RestClient.java:246)
+	at org.elasticsearch.client.RestHighLevelClient.internalPerformRequest(RestHighLevelClient.java:1613)
+	at org.elasticsearch.client.RestHighLevelClient.performRequest(RestHighLevelClient.java:1583)
+	at org.elasticsearch.client.IndicesClient.exists(IndicesClient.java:1016)
+	at com.iot.migrate.service.IndexMigrateService.indexExists(IndexMigrateService.java:177)
+	at com.iot.migrate.service.IndexMigrateService.migrateIndex(IndexMigrateService.java:77)
+	at com.iot.migrate.MigrateStarter.main(MigrateStarter.java:60)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:402)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:377)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:287)
+	at java.lang.Thread.run(Thread.java:748)
+Caused by: java.net.ConnectException: Timeout connecting to [/192.168.1.100:9200]
+	at org.apache.http.nio.pool.RouteSpecificPool.timeout(RouteSpecificPool.java:169)
+	at org.apache.http.nio.pool.AbstractNIOConnPool.requestTimeout(AbstractNIOConnPool.java:628)
+	at org.apache.http.nio.pool.AbstractNIOConnPool$InternalSessionRequestCallback.timeout(AbstractNIOConnPool.java:894)
+	at org.apache.http.impl.nio.reactor.SessionRequestImpl.timeout(SessionRequestImpl.java:184)
+	at org.apache.http.impl.nio.reactor.DefaultConnectingIOReactor.processTimeouts(DefaultConnectingIOReactor.java:214)
+	at org.apache.http.impl.nio.reactor.DefaultConnectingIOReactor.processEvents(DefaultConnectingIOReactor.java:158)
+	at org.apache.http.impl.nio.reactor.AbstractMultiworkerIOReactor.execute(AbstractMultiworkerIOReactor.java:351)
+	at org.apache.http.impl.nio.conn.PoolingNHttpClientConnectionManager.execute(PoolingNHttpClientConnectionManager.java:221)
+	at org.apache.http.impl.nio.client.CloseableHttpAsyncClientBase$1.run(CloseableHttpAsyncClientBase.java:64)
+	... 1 common frames omitted
+19:25:22.984 [com.iot.migrate.MigrateStarter.main()] INFO com.iot.migrate.service.IndexMigrateService - ========== 开始迁移索引: your_index_2 ==========
+19:25:28.035 [com.iot.migrate.MigrateStarter.main()] ERROR com.iot.migrate.MigrateStarter - 迁移索引 [your_index_2] 失败
+java.net.ConnectException: Timeout connecting to [/192.168.1.100:9200]
+	at org.elasticsearch.client.RestClient.extractAndWrapCause(RestClient.java:849)
+	at org.elasticsearch.client.RestClient.performRequest(RestClient.java:259)
+	at org.elasticsearch.client.RestClient.performRequest(RestClient.java:246)
+	at org.elasticsearch.client.RestHighLevelClient.internalPerformRequest(RestHighLevelClient.java:1613)
+	at org.elasticsearch.client.RestHighLevelClient.performRequest(RestHighLevelClient.java:1583)
+	at org.elasticsearch.client.IndicesClient.exists(IndicesClient.java:1016)
+	at com.iot.migrate.service.IndexMigrateService.indexExists(IndexMigrateService.java:177)
+	at com.iot.migrate.service.IndexMigrateService.migrateIndex(IndexMigrateService.java:77)
+	at com.iot.migrate.MigrateStarter.main(MigrateStarter.java:60)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:402)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:377)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:287)
+	at java.lang.Thread.run(Thread.java:748)
+Caused by: java.net.ConnectException: Timeout connecting to [/192.168.1.100:9200]
+	at org.apache.http.nio.pool.RouteSpecificPool.timeout(RouteSpecificPool.java:169)
+	at org.apache.http.nio.pool.AbstractNIOConnPool.requestTimeout(AbstractNIOConnPool.java:628)
+	at org.apache.http.nio.pool.AbstractNIOConnPool$InternalSessionRequestCallback.timeout(AbstractNIOConnPool.java:894)
+	at org.apache.http.impl.nio.reactor.SessionRequestImpl.timeout(SessionRequestImpl.java:184)
+	at org.apache.http.impl.nio.reactor.DefaultConnectingIOReactor.processTimeouts(DefaultConnectingIOReactor.java:214)
+	at org.apache.http.impl.nio.reactor.DefaultConnectingIOReactor.processEvents(DefaultConnectingIOReactor.java:158)
+	at org.apache.http.impl.nio.reactor.AbstractMultiworkerIOReactor.execute(AbstractMultiworkerIOReactor.java:351)
+	at org.apache.http.impl.nio.conn.PoolingNHttpClientConnectionManager.execute(PoolingNHttpClientConnectionManager.java:221)
+	at org.apache.http.impl.nio.client.CloseableHttpAsyncClientBase$1.run(CloseableHttpAsyncClientBase.java:64)
+	... 1 common frames omitted
+19:25:28.036 [com.iot.migrate.MigrateStarter.main()] INFO com.iot.migrate.service.IndexMigrateService - ========== 开始迁移索引: your_index_3 ==========
+19:25:33.101 [com.iot.migrate.MigrateStarter.main()] ERROR com.iot.migrate.MigrateStarter - 迁移索引 [your_index_3] 失败
+java.net.ConnectException: Timeout connecting to [/192.168.1.100:9200]
+	at org.elasticsearch.client.RestClient.extractAndWrapCause(RestClient.java:849)
+	at org.elasticsearch.client.RestClient.performRequest(RestClient.java:259)
+	at org.elasticsearch.client.RestClient.performRequest(RestClient.java:246)
+	at org.elasticsearch.client.RestHighLevelClient.internalPerformRequest(RestHighLevelClient.java:1613)
+	at org.elasticsearch.client.RestHighLevelClient.performRequest(RestHighLevelClient.java:1583)
+	at org.elasticsearch.client.IndicesClient.exists(IndicesClient.java:1016)
+	at com.iot.migrate.service.IndexMigrateService.indexExists(IndexMigrateService.java:177)
+	at com.iot.migrate.service.IndexMigrateService.migrateIndex(IndexMigrateService.java:77)
+	at com.iot.migrate.MigrateStarter.main(MigrateStarter.java:60)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:402)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:377)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:287)
+	at java.lang.Thread.run(Thread.java:748)
+Caused by: java.net.ConnectException: Timeout connecting to [/192.168.1.100:9200]
+	at org.apache.http.nio.pool.RouteSpecificPool.timeout(RouteSpecificPool.java:169)
+	at org.apache.http.nio.pool.AbstractNIOConnPool.requestTimeout(AbstractNIOConnPool.java:628)
+	at org.apache.http.nio.pool.AbstractNIOConnPool$InternalSessionRequestCallback.timeout(AbstractNIOConnPool.java:894)
+	at org.apache.http.impl.nio.reactor.SessionRequestImpl.timeout(SessionRequestImpl.java:184)
+	at org.apache.http.impl.nio.reactor.DefaultConnectingIOReactor.processTimeouts(DefaultConnectingIOReactor.java:214)
+	at org.apache.http.impl.nio.reactor.DefaultConnectingIOReactor.processEvents(DefaultConnectingIOReactor.java:158)
+	at org.apache.http.impl.nio.reactor.AbstractMultiworkerIOReactor.execute(AbstractMultiworkerIOReactor.java:351)
+	at org.apache.http.impl.nio.conn.PoolingNHttpClientConnectionManager.execute(PoolingNHttpClientConnectionManager.java:221)
+	at org.apache.http.impl.nio.client.CloseableHttpAsyncClientBase$1.run(CloseableHttpAsyncClientBase.java:64)
+	... 1 common frames omitted
+19:25:33.101 [com.iot.migrate.MigrateStarter.main()] INFO com.iot.migrate.MigrateStarter - ==============================================
+19:25:33.101 [com.iot.migrate.MigrateStarter.main()] INFO com.iot.migrate.MigrateStarter -   全部迁移完成！成功迁移 0 条文档，失败 3 个索引
+19:25:33.101 [com.iot.migrate.MigrateStarter.main()] INFO com.iot.migrate.MigrateStarter - ==============================================
+19:25:33.105 [com.iot.migrate.MigrateStarter.main()] INFO com.iot.migrate.util.EsClientUtil - ES Client 已关闭
+19:25:33.106 [com.iot.migrate.MigrateStarter.main()] INFO com.iot.migrate.util.EsClientUtil - ES Client 已关闭
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  30.528 s
+[INFO] Finished at: 2026-06-02T19:25:33+08:00
+[INFO] ------------------------------------------------------------------------
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8

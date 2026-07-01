@@ -1,0 +1,24 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.iot:iot-index-migrate >----------------------
+[INFO] Building iot-index-migrate 1.0.0-SNAPSHOT
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ iot-index-migrate ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 2 resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.8.1:compile (default-compile) @ iot-index-migrate ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 6 source files to d:\project\iot_index_old_to_new\target\classes
+[INFO] /d:/project/iot_index_old_to_new/src/main/java/com/iot/migrate/util/RedisClientUtil.java: d:\project\iot_index_old_to_new\src\main\java\com\iot\migrate\util\RedisClientUtil.java使用或覆盖了已过时的 API。
+[INFO] /d:/project/iot_index_old_to_new/src/main/java/com/iot/migrate/util/RedisClientUtil.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] /d:/project/iot_index_old_to_new/src/main/java/com/iot/migrate/service/IndexMigrateService.java: d:\project\iot_index_old_to_new\src\main\java\com\iot\migrate\service\IndexMigrateService.java使用了未经检查或不安全的操作。
+[INFO] /d:/project/iot_index_old_to_new/src/main/java/com/iot/migrate/service/IndexMigrateService.java: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  11.091 s
+[INFO] Finished at: 2026-06-04T14:07:18+08:00
+[INFO] ------------------------------------------------------------------------
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8

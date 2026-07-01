@@ -1,0 +1,9 @@
+com\iot\migrate\config\MigrateConfig$EsNode.class
+com\iot\migrate\MigrateStarter.class
+com\iot\migrate\util\RedisClientUtil.class
+com\iot\migrate\entity\DocumentWrapper.class
+com\iot\migrate\util\EsClientUtil.class
+com\iot\migrate\config\MigrateConfig$1.class
+com\iot\migrate\config\MigrateConfig$RedisConfig.class
+com\iot\migrate\config\MigrateConfig.class
+com\iot\migrate\service\IndexMigrateService.class
